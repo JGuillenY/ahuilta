@@ -42,12 +42,13 @@ A planet is a scenario proceduraly generated using the existing graphics to popu
 
 **Stats**:
 
-| Type | Friendly Nests | # Hostile Fauna | # Gas    | # Minerals | % Misc |
-| ---- | -------------- | --------------- | -------- | ---------- | ------ |
-| 1    | 0 - 1          | 0 - 5           | 50 - 300 | 0 - 30     | 10%    |
-| 2    | 0 - 1          | 1 - 8           | 20 - 80  | 30 - 200   | 15%    |
-| 3    | 1 - 2          | 2 - 10          | 10 - 100 | 5 - 50     | 20%    |
-| 4    | 0 - 1          | 1 - 5           | 50 - 300 | 0 - 30     | 1%     |
+| Type               | Friendly Nests | # Hostile Fauna | # Gas    | # Minerals | % Misc |
+| ------------------ | -------------- | --------------- | -------- | ---------- | ------ |
+| 1. Gaseous Planet  | 0 - 1          | 0 - 8           | 50 - 300 | 0 - 30     | 10%    |
+| 2. Crystal Planet  | 0 - 1          | 1 - 8           | 20 - 80  | 30 - 200   | 15%    |
+| 3. Green Planet    | 1 - 2          | 2 - 10          | 10 - 100 | 5 - 50     | 20%    |
+| 4. Hostile Planet  | 0              | 10 - 20         | 50 - 500 | 30 - 200   | 30%    |
+| 5. Peaceful Planet | 1 - 2          | 0 - 1           | 0 - 10   | 0 - 5      | 10%    |
 
 ## Alien Organisms
 
