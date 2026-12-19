@@ -27,6 +27,7 @@ Plots:
   - Miner
   - Explorer
   - Defender
+- Task Processing Unit: Every task related to the ship (building bots, installing upgrades, making energy, etc) takes 1 TPU (task processing unit).
 
 ## Ship Components
 
@@ -40,7 +41,7 @@ Plots:
 
 A planet is a scenario proceduraly generated using the existing graphics to populate the layers (to generate random planet styles) of graphic components.
 
-**Stats**:
+**Class Stats**:
 
 | Type               | Friendly Nests | # Hostile Fauna | # Gas    | # Minerals | % Misc |
 | ------------------ | -------------- | --------------- | -------- | ---------- | ------ |
@@ -50,13 +51,22 @@ A planet is a scenario proceduraly generated using the existing graphics to popu
 | 4. Hostile Planet  | 0              | 10 - 20         | 50 - 500 | 30 - 200   | 30%    |
 | 5. Peaceful Planet | 1 - 2          | 0 - 1           | 0 - 10   | 0 - 5      | 10%    |
 
+**Instance Stats**:
+
+- Explored Percentage
+- Fauna: The list of zoo organisms both friendly and hostile
+- Flora: The type of fauna found in the planet
+- Gas mined: The total amount of gas mined in that planet
+- Minerals mined: The total amount of minerals mined in that planet
+- Discovered at: The in-game date the planet was discovery at
+
 ## Alien Organisms
 
 An organism that lives in a planet, they can be hostile or friendly.
 
 ### Friendly:
 
-Friendly aliens can be captured, they are ellegible to populate the great earth. They don't have stats.
+Friendly aliens can be captured, they are ellegible to populate the great earth. They don't have stats. **Alien catalogue to be defined.**
 
 ### Hostile:
 
@@ -64,13 +74,15 @@ Hostile aliens cannot be captured.
 
 **Stats**:
 
-| Tier | HP  | Damage | Speed | Price       |
-| ---- | --- | ------ | ----- | ----------- |
-| 1    | 8   | x1     | x1    | 10 minerals |
-| 2    | 12  | x1.5   | x1.2  | 10 minerals |
-| 3    | 18  | x2     | x1.6  | 14 minerals |
-| 4    | 24  | x2.5   | x1.8  | 20 minerals |
-| 5    | 30  | x3     | x2    | 24 minerals |
+| Tier | HP  | Damage | Speed |
+| ---- | --- | ------ | ----- |
+| 1    | x1  | x1     | x1    |
+| 2    | x2  | x1.5   | x1.2  |
+| 3    | x3  | x2     | x1.6  |
+| 4    | x4  | x2.5   | x1.8  |
+| 5    | x5  | x3     | x2    |
+
+Base stats are defined by specie. **Hostile alien catalogue is also to be defined.**
 
 ## Bots
 
@@ -160,7 +172,7 @@ Defenders search for aliens and capture them or kill them if they are hostile.
 
 - 1 defender per organism-tier: if there is a hostile organism, the closest defender(s) will respond.
 
-## Upgrades
+## Ship Upgrades
 
 | Upgrade                 | Effect        | Price | Installed? | Depends on              |
 | ----------------------- | ------------- | ----- | ---------- | ----------------------- |
@@ -180,6 +192,7 @@ Defenders search for aliens and capture them or kill them if they are hostile.
 | Standard Radar System   | x1.2          |       | []         | Basic Radar System      |
 | Advanced Radar System   | x1.5          |       | []         | Standard Radar System   |
 | Elite Radar System      | x2            |       | []         | Advanced Radar System   |
+| TPU (Up to 6)           | Increase TPU  |       | [1]        |                         |
 
 ## Equivalences
 
@@ -215,13 +228,17 @@ View Layout
 ┃                                                         ┃
 ┃                                                         ┃
 ┠─────────────────────────────────────────────────────────┨
-┃ [View M][Build M][M#]    [Upgrades][Build Energy]       ┃
-┃ [View X][Build X][X#]                         [Progress]┃
-┃ [View D][Build D][D#]    [Items][Repair Ship]           ┃
+┃ [View M][Build M][M#]    [SU][SE]    [TPU 1]  [TPU 2]   ┃
+┃ [View X][Build X][X#]                [TPU 3]  [TPU 4]   ┃
+┃ [View D][Build D][D#]    [It][RS]    [TPU 5]  [TPU 6]   ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 M = Miner                M# = Number of miners available
 X = Explorer             X# = Number of explorers available
 D = Defender             D# = Number of defenders available
+SU = Ship Upgrades
+SE = Synthesize Energy
+It = Items
+RS = Repair Ship
 ```
 
 During this phase the ship is in auto pilot, the player will be able to perform the following actions:
@@ -272,7 +289,14 @@ Status = If the upgrade is installed or not
 Bottom panel changes to an Updates inventory, the player may view the upgrades that are already installed and the ones that are not, and they may decide to install it. A confirmation window appears when player clicks on the install cta.
 
 - **Build Energy**:
-  Energy can be
+  Energy can be synthesized using pure gas, so the player can, at all times while travelling, *buy* energy for the ship to keep on going.
+
+|energy cells|price|building time|
+|--|--|--|
+|5|10g|10 sec|
+|10|18g|15 sec|
+|25|40g|20 sec|
+|50|75g|30 sec|
 
 - **Items**:
 
